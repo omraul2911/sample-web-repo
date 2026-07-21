@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Factor Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #4f7ef7, #5fe2b7);
+      color: #222;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+      padding: 28px;
+      width: min(420px, 90vw);
+      text-align: center;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #cad4ff;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: #4f7ef7;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3563d4;
+    }
+    .output {
+      margin-top: 18px;
+      text-align: left;
+      font-size: 1rem;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    .error {
+      color: #c53030;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Number Factor Calculator</h1>
+    <p>Enter a positive integer and see its factors.</p>
+    <input id="numberInput" type="number" min="1" placeholder="e.g. 36" />
+    <button id="checkButton">Find Factors</button>
+    <div id="result" class="output"></div>
+  </div>
+  <script>
+    const input = document.getElementById('numberInput');
+    const button = document.getElementById('checkButton');
+    const result = document.getElementById('result');
+
+    function findFactors(n) {
+      const factors = [];
+      const limit = Math.floor(Math.sqrt(n));
+      for (let i = 1; i <= limit; i += 1) {
+        if (n % i === 0) {
+          factors.push(i);
+          const pair = n / i;
+          if (pair !== i) {
+            factors.push(pair);
+          }
+        }
+      }
+      return factors.sort((a, b) => a - b);
+    }
+
+    function displayFactors() {
+      const value = input.value.trim();
+      result.textContent = '';
+      if (!value) {
+        result.innerHTML = '<span class="error">Please enter a number.</span>';
+        return;
+      }
+
+      const number = Number(value);
+      if (!Number.isInteger(number) || number < 1) {
+        result.innerHTML = '<span class="error">Enter a positive whole number.</span>';
+        return;
+      }
+
+      const factors = findFactors(number);
+      result.innerHTML = `
+        <strong>Number:</strong> ${number}<br />
+        <strong>Factors:</strong> ${factors.join(', ')}<br />
+        <strong>Total factors:</strong> ${factors.length}
+      `;
+    }
+
+    button.addEventListener('click', displayFactors);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        displayFactors();
+      }
+    });
+  </script>
+</body>
+</html>
